@@ -1,7 +1,7 @@
 ---
 import '../styles/brand.css';
 import '../styles/site.css';
-import { base } from '../lib/offices.ts';
+import { base, withBase } from '../lib/offices.ts';
 import PromoBar from '../components/PromoBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -29,7 +29,7 @@ const theme = 'theme-clinical';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{docTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#2E5BF0" />
   </head>
   <body>

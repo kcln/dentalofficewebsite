@@ -4,6 +4,7 @@
  * The tile letter is the group's initial; the small line under the wordmark
  * is the office name in mono caps. Theme-aware (light surface vs. dark footer).
  */
+import { base } from '../lib/offices.ts';
 interface Props { office: any; dark?: boolean; scale?: number; }
 const { office, dark = false, scale = 1 } = Astro.props;
 const ink = dark ? 'var(--on-dark-1)' : 'var(--ink-1)';
@@ -11,7 +12,7 @@ const sub = dark ? 'var(--blue-light)' : 'var(--blue-deep)';
 const tile = 42 * scale;
 const initial = (office.group || office.name || 'C').trim().charAt(0).toUpperCase();
 const subLine = (office.name || office.groupFull || '').toUpperCase();
-const home = `/${office.slug}/`;
+const home = `${base(office)}/`;
 ---
 <a href={home} aria-label={`${office.name} — home`} style={`display:inline-flex;align-items:center;gap:${13 * scale}px;text-decoration:none`}>
   <span style={`width:${tile}px;height:${tile}px;border-radius:${11 * scale}px;background:var(--blue);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;box-shadow:var(--shadow-blue)`}>

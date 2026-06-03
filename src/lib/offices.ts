@@ -8,5 +8,15 @@ export function allOffices(): any[] {
   });
 }
 
-/** Base path for an office's subtree, e.g. "/tracy". */
-export const base = (office: any) => `/${office.slug}`;
+/** Site base (e.g. "/" locally, "/dentalofficewebsite/" on GitHub Pages). */
+export const BASE_URL = import.meta.env.BASE_URL || '/';
+
+/** Join a path onto the deploy base, e.g. withBase('/favicon.svg'). */
+export function withBase(path = ''): string {
+  const b = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
+  const p = path.startsWith('/') ? path : `/${path}`;
+  return `${b}${p}` || '/';
+}
+
+/** Base path for an office's subtree, e.g. "/tracy" or "/dentalofficewebsite/tracy". */
+export const base = (office: any) => withBase(`/${office.slug}`);

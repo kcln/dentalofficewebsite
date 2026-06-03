@@ -3,6 +3,7 @@ import '../styles/brand.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
 import ogSource from '../assets/office-hero.jpg';
+import { withBase } from '../lib/offices.ts';
 
 // Build-time image optimization (Sharp): the shared social-preview image is
 // resized + re-encoded to WebP at build. Real office photos dropped into
@@ -38,7 +39,7 @@ const theme = 'theme-clinical'; // Clinical / Cobalt / Midnight directions live 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
