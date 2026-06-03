@@ -1,0 +1,38 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import Figure from './Figure.astro';
+/** Invisalign provider-tier credential band. Renders nothing without office.invisalign. */
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const v = o.invisalign;
+---
+{v && (
+  <section id="invisalign" class="section">
+    <div class="container-wide">
+      <div class="lw-invis-grid">
+        {/* Visual */}
+        <Figure photo={v.photo} icon="scan-face" alt="Invisalign clear aligner treatment" style="height:360px;border-radius:var(--radius-2xl)" />
+        {/* Copy + provider badge */}
+        <div>
+          <Eyebrow>{v.eyebrow}</Eyebrow>
+          <h2 class="h2" style="margin:16px 0 0" set:html={v.headline} />
+          <p class="lead" style="margin:16px 0 0;max-width:480px">{v.blurb}</p>
+
+          {/* Provider badge (drop the official Invisalign brand SVG in to replace the text wordmark) */}
+          <div class="card card-pad" style="display:inline-flex;align-items:center;gap:16px;margin-top:26px;padding:16px 22px">
+            <span class="lw-invis-gem"><Icon name="gem" size={16} color="#fff" /></span>
+            <span>
+              <span class="lw-invis-wordmark">invisalign<sup>®</sup></span>
+              <span class="field-label" style="display:block;margin-top:5px;color:var(--ink-3)">{v.tier} Provider · {v.year}</span>
+            </span>
+          </div>
+
+          <div style="margin-top:26px">
+            <a href={o.bookUrl} class="btn btn-primary"><Icon name="calendar-heart" size={17} /> {v.cta}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

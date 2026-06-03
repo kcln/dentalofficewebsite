@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo as resolvePhoto } from '../lib/photos.ts';
+/** Photo or duotone placeholder. Pass `photo` (a filename) to render an
+ *  optimized cover image; otherwise falls back to the duotone + icon. */
+interface Props {
+  caption?: string;
+  icon?: string;
+  variant?: '' | 'brass' | 'sand';
+  style?: string;
+  class?: string;
+  photo?: string;
+  alt?: string;
+}
+const { caption, icon = 'image', variant = '', style = '', class: className = '', photo, alt } = Astro.props;
+const img = resolvePhoto(photo);
+const v = variant ? `figure-${variant}` : '';
+---
+<div class={`figure ${v} ${img ? 'figure-photo' : ''} ${className}`} style={style}>
+  {img && (
+    <Image
+      src={img}
+      alt={alt || caption || ''}
+      class="figure-img"
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 1000px) 100vw, 50vw"
+    />
+  )}
+  <div class="figure-inner">
+    {!img && <Icon name={icon} size={30} />}
+    {caption && <span class="figure-cap">{caption}</span>}
+  </div>
+</div>

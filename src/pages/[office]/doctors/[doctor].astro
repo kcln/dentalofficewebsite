@@ -1,0 +1,70 @@
+---
+import InnerLayout from '../../../layouts/InnerLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import Figure from '../../../components/Figure.astro';
+import { allOffices, base } from '../../../lib/offices.ts';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const office of allOffices()) {
+    for (const d of office.doctors || []) {
+      const slug = d.slug || d.name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+      paths.push({ params: { office: office.slug, doctor: slug }, props: { office, doctor: d } });
+    }
+  }
+  return paths;
+}
+const { office, doctor } = Astro.props;
+const b = base(office);
+const paras = doctor.long || [doctor.bio];
+const others = (office.doctors || []).filter((d: any) => d.slug !== doctor.slug);
+---
+<InnerLayout
+  office={office}
+  eyebrow="Meet the Team"
+  title={doctor.name}
+  lede={doctor.title}
+  crumbs={[{ label: 'Our Doctors', href: `${b}/#doctors` }, { label: doctor.name }]}
+>
+  <section class="section">
+    <div class="container-wide">
+      <div class="lw-svc-detail-grid">
+        {/* Portrait + bio */}
+        <div>
+          <Figure photo={doctor.photo} variant="sand" icon="user-round" alt={doctor.name}
+            style="height:420px;border-radius:var(--radius-2xl);max-width:520px" />
+          <div class="row" style="gap:10px;margin:22px 0 0;flex-wrap:wrap">
+            <span class="chip"><Icon name="graduation-cap" size={14} /> {doctor.credentials}</span>
+            <span class="chip-navy chip">{doctor.title}</span>
+          </div>
+          <div class="stack-4" style="margin-top:22px;max-width:620px">
+            {paras.map((p: string) => <p class="lead" style="margin:0">{p}</p>)}
+          </div>
+        </div>
+
+        {/* Sidebar */}
+        <aside class="stack-5">
+          <div class="card card-pad">
+            <div class="field-label" style="color:var(--ink-3)">Book with {doctor.name.split(' ').slice(0, 2).join(' ')}</div>
+            <a href={office.bookUrl} class="btn btn-primary btn-block" style="margin-top:14px"><Icon name="calendar-heart" size={17} /> Book a Visit</a>
+            <a href={office.phoneHref} class="btn btn-outline btn-block" style="margin-top:10px"><Icon name="phone" size={16} /> {office.phone}</a>
+          </div>
+          {others.length > 0 && (
+            <div class="card card-pad">
+              <div class="field-label" style="color:var(--ink-3)">The rest of the team</div>
+              <ul style="list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:2px">
+                {others.map((d: any) => (
+                  <li>
+                    <a href={`${b}/doctors/${d.slug}`} class="row-between" style="text-decoration:none;padding:9px 0;color:var(--ink-1);font-family:var(--font-text);font-size:15px;font-weight:600">
+                      {d.name} <Icon name="arrow-right" size={15} color="var(--ink-4)" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+</InnerLayout>

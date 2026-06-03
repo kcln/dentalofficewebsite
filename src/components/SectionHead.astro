@@ -1,0 +1,19 @@
+---
+import Eyebrow from './Eyebrow.astro';
+/** eyebrow + display headline (HTML, may contain <em>) + optional lead. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  maxw?: number;
+}
+const { eyebrow, title, lead, align = 'left', maxw = 640 } = Astro.props;
+const wrapStyle = `text-align:${align};${align === 'center' ? 'margin-inline:auto;' : ''}${align === 'center' ? `max-width:${maxw}px;` : ''}`;
+const leadStyle = `margin:14px 0 0;max-width:${maxw}px;${align === 'center' ? 'margin-inline:auto;' : ''}`;
+---
+<div style={wrapStyle}>
+  {eyebrow && <Eyebrow class={align === 'center' ? 'no-rule' : ''}>{eyebrow}</Eyebrow>}
+  <h2 class="h2" style="margin:16px 0 0" set:html={title} />
+  {lead && <p class="lead" style={leadStyle}>{lead}</p>}
+</div>

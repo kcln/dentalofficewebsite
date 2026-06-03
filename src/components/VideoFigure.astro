@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo as resolvePhoto } from '../lib/photos.ts';
+/** Play-button overlay placeholder for a video. Optional `photo` renders an
+ *  optimized poster behind the play button; `src` carries the eventual video
+ *  path so wiring a real <video> later is a one-line swap. */
+interface Props {
+  caption?: string;
+  length?: string;
+  variant?: '' | 'brass' | 'sand';
+  style?: string;
+  height?: number;
+  src?: string;
+  photo?: string;
+  alt?: string;
+}
+const { caption, length, variant = '', style = '', height, src, photo, alt } = Astro.props;
+const img = resolvePhoto(photo);
+const v = variant ? `figure-${variant}` : '';
+const h = height ? `height:${height}px;` : '';
+---
+<div class={`figure ${v} figure-video ${img ? 'figure-photo' : ''}`} style={`${h}cursor:pointer;${style}`} data-video-src={src}>
+  {img && (
+    <Image
+      src={img}
+      alt={alt || caption || 'Patient story'}
+      class="figure-img"
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 1000px) 100vw, 33vw"
+    />
+  )}
+  <div class="figure-inner" style="gap:16px">
+    <span style="width:64px;height:64px;border-radius:999px;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.75);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px)">
+      <Icon name="play" size={24} style="margin-left:3px" />
+    </span>
+    {caption && <span class="figure-cap">{caption}</span>}
+    {length && <span style="font-family:var(--font-text);font-size:12px;color:rgba(255,255,255,0.85)">{length}</span>}
+  </div>
+</div>

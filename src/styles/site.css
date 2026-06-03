@@ -1,0 +1,152 @@
+/* ────────────────────────────────────────────────────────────────
+   site.css — page-level styles for the assembled homepage.
+   Ported verbatim from the Claude Design index.html <style> block,
+   plus the small bits of state that React handled inline (sticky
+   header scroll, lead-form success toggle) re-expressed as classes.
+   ──────────────────────────────────────────────────────────────── */
+
+body { margin: 0; }
+.lw-page { background: var(--page-bg, var(--snow)); min-height: 100vh; }
+
+/* ── Sticky header (was React `scrolled` state) ── */
+.lw-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--page-bg, var(--snow));
+  border-bottom: 1px solid transparent;
+  transition: background .25s var(--ease), border-color .25s var(--ease);
+}
+.lw-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.lw-nav-link { font-family: var(--font-text); font-size: 15px; font-weight: 500;
+  color: var(--ink-2); text-decoration: none; transition: color .16s var(--ease); }
+.lw-nav-link:hover { color: var(--ink-1); }
+
+/* ── Promo bar (office.promo) ── */
+.lw-promo {
+  background: var(--navy-900);
+  color: var(--on-dark-1);
+  font-family: var(--font-text);
+  font-size: 14px;
+}
+.lw-promo .container-wide {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding-block: 9px; text-align: center; flex-wrap: wrap;
+}
+.lw-promo strong { color: #fff; font-weight: 700; }
+.lw-promo .lw-promo-tag {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-light);
+}
+.lw-promo a { color: var(--blue-light); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Footer bits ── */
+.lw-foot-h { font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 18px; }
+.lw-foot-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.lw-foot-list a { font-family: var(--font-text); font-size: 15px; color: var(--on-dark-2);
+  text-decoration: none; transition: color .15s var(--ease); }
+.lw-foot-list a:hover { color: var(--blue-light); }
+.lw-foot-locations { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.lw-legal-link { transition: color .15s var(--ease); }
+.lw-legal-link:hover { color: var(--blue-light) !important; }
+
+/* ── Photo-backed figures (real stock photos over the duotone fallback) ── */
+.figure-photo .figure-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+/* Swap the centered radial vignette for a bottom scrim so captions stay legible. */
+.figure-photo::after {
+  background: linear-gradient(180deg, rgba(8, 21, 48, 0.04) 38%, rgba(8, 21, 48, 0.66) 100%);
+}
+/* Pin the caption to the bottom-left of a photo figure instead of centering it. */
+.figure-photo .figure-inner {
+  position: absolute;
+  inset: auto 0 0 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 16px 18px;
+}
+/* Video posters: darken a touch more so the play button reads. */
+.figure-video.figure-photo::after {
+  background: radial-gradient(120% 120% at 50% 45%, rgba(8, 21, 48, 0.28) 0%, rgba(8, 21, 48, 0.62) 100%);
+}
+.figure-video.figure-photo .figure-inner {
+  position: relative;
+  inset: auto;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ── Breadcrumbs ── */
+.lw-crumbs a { color: var(--ink-3); text-decoration: none; transition: color .15s var(--ease); }
+.lw-crumbs a:hover { color: var(--blue-deep); }
+
+/* ── Services hub + detail ── */
+.lw-svc-cat + .lw-svc-cat { margin-top: 56px; }
+.lw-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+.lw-svc-detail-grid { display: grid; grid-template-columns: 1.6fr 0.9fr; gap: 48px; align-items: start; }
+.lw-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lw-gallery .figure { aspect-ratio: 1 / 1; border-radius: var(--radius-xl); }
+@media (max-width: 1000px) {
+  .lw-svc-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .lw-svc-detail-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+@media (max-width: 640px) {
+  .lw-svc-grid, .lw-gallery { grid-template-columns: 1fr !important; }
+}
+
+/* ── Invisalign Sapphire Provider band ── */
+.lw-invis-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+.lw-invis-wordmark {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  color: var(--blue-deep);
+  line-height: 1;
+}
+.lw-invis-wordmark sup { font-size: 0.42em; font-weight: 600; top: -1.1em; }
+.lw-invis-gem {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 999px;
+  background: linear-gradient(150deg, #2E5BF0, #1E40C8);
+  box-shadow: var(--shadow-blue);
+}
+@media (max-width: 1000px) {
+  .lw-invis-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+
+/* ── Lead-form success toggle (was React `sent` state) ── */
+.lw-guide-success { display: none; }
+.lw-guide.is-sent .lw-guide-form { display: none; }
+.lw-guide.is-sent .lw-guide-success { display: block; }
+
+/* ── Responsive (verbatim from the design) ── */
+@media (max-width: 1000px) {
+  .lw-hero-grid, .lw-about-grid, .lw-guide-grid, .lw-contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .lw-pillars, .lw-services, .lw-doctors, .lw-vids { grid-template-columns: repeat(2, 1fr) !important; }
+  .lw-review-grid { columns: 1 !important; }
+  .lw-nav { display: none !important; }
+  .lw-reviews-head { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  .lw-pillars, .lw-services, .lw-doctors, .lw-vids, .lw-footer-top, .lw-foot-locations { grid-template-columns: 1fr !important; }
+  .lw-phone { display: none !important; }
+  .container, .container-wide { padding-inline: 20px; }
+  .h-display { font-size: 58px !important; }
+}

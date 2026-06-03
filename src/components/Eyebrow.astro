@@ -1,0 +1,6 @@
+---
+/** Mono micro-label with the leading "+" motif (from .eyebrow). */
+interface Props { class?: string; }
+const { class: className = '' } = Astro.props;
+---
+<span class={`eyebrow ${className}`}><slot /></span>

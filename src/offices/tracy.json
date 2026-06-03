@@ -1,0 +1,159 @@
+{
+  "slug": "tracy",
+  "group": "Cheema Dental",
+  "groupFull": "Cheema Dental Group",
+  "tagline": "Modern dentistry, spa-calm comfort.",
+
+  "name": "Valley View Dental",
+  "city": "Tracy",
+  "state": "CA",
+  "region": "California",
+  "neighborhood": "North Tracy",
+
+  "phone": "(209) 320-1641",
+  "phoneHref": "tel:+12093201641",
+  "email": "tracy@cheemadental.com",
+  "bookUrl": "https://book.cheemadental.com/tracy",
+
+  "address": {
+    "line1": "3254 N Tracy Blvd",
+    "line2": "",
+    "cityStateZip": "Tracy, CA 95376",
+    "full": "3254 N Tracy Blvd, Tracy, CA 95376"
+  },
+  "mapLabel": "3254 N Tracy Blvd · North Tracy",
+  "directionsHref": "https://maps.google.com/?q=3254+N+Tracy+Blvd+Tracy+CA+95376",
+
+  "hours": [
+    { "day": "Mon – Thu", "time": "8:00a – 5:00p" },
+    { "day": "Friday", "time": "8:00a – 2:00p" },
+    { "day": "Saturday", "time": "9:00a – 2:00p" },
+    { "day": "Sunday", "time": "Closed" }
+  ],
+
+  "rating": "4.9",
+  "reviewCount": "480",
+  "established": "2011",
+
+  "badge": {
+    "value": "14 yrs",
+    "label": "caring for Tracy families"
+  },
+
+  "promo": {
+    "tag": "New patients",
+    "text": "$89 new-patient exam, cleaning & digital X-rays — no insurance needed.",
+    "cta": "Claim the offer"
+  },
+
+  "hero": {
+    "eyebrow": "Tracy, California",
+    "headline": "Dentistry that feels like a <em>deep breath</em>.",
+    "sub": "Warm rooms, honest pricing, and a team that explains every step before it happens. Comfortable, unhurried care for the whole family.",
+    "primaryCta": "Book a Visit",
+    "figureCap": "Calm treatment suite",
+    "photo": "hero.jpg",
+    "trust": [
+      { "icon": "star", "text": "4.9 · 480 reviews" },
+      { "icon": "shield-check", "text": "Most insurance accepted" },
+      { "icon": "clock", "text": "Open Saturdays" }
+    ]
+  },
+
+  "invisalign": {
+    "tier": "Sapphire",
+    "year": "2026",
+    "eyebrow": "Certified Provider",
+    "headline": "An <em>Invisalign</em> Sapphire Provider.",
+    "blurb": "Tier reached by the top Invisalign practices by case volume — so you get experienced, predictable clear-aligner treatment planned right here in Tracy.",
+    "cta": "Ask about Invisalign",
+    "photo": "invisalign.jpg"
+  },
+
+  "video": {
+    "leadership": "/videos/leadership-tracy.mp4",
+    "leadershipPoster": "/videos/leadership-tracy.jpg"
+  },
+
+  "pillars": [
+    { "icon": "armchair", "title": "Comfort, engineered", "desc": "Heated chairs, noise-cancelling headphones, blankets, and sedation options for anxious patients." },
+    { "icon": "wallet", "title": "Honest, upfront pricing", "desc": "You see the full cost before we begin — no surprise bills, plus in-house financing." },
+    { "icon": "stethoscope", "title": "Experienced clinicians", "desc": "30+ years combined across implants, cosmetic, and family dentistry." },
+    { "icon": "clock", "title": "On your schedule", "desc": "Saturday hours, short waits, and same-day emergency appointments." }
+  ],
+
+  "servicesIntro": "From routine cleanings to full-mouth restoration, all under one calm roof.",
+  "services": [
+    { "icon": "sparkles", "name": "Cosmetic & Whitening", "desc": "Veneers, bonding, and professional whitening for a brighter, natural smile." },
+    { "icon": "align-center-vertical", "name": "Invisalign® Clear Aligners", "desc": "Discreet, removable straightening from a certified Sapphire provider — see your plan before you start." },
+    { "icon": "bone", "name": "Dental Implants", "desc": "Permanent, natural-feeling tooth replacement — planned in-house, start to finish." },
+    { "icon": "layers", "name": "All-on-4® Full-Arch", "desc": "A full set of fixed teeth on just four implants — often in a single day." },
+    { "icon": "scissors", "name": "Wisdom Teeth Removal", "desc": "Gentle, sedation-friendly extractions with clear aftercare and easy recovery." },
+    { "icon": "shield-check", "name": "Crowns & Restorative", "desc": "Same-day crowns, fillings, and bridges that look and feel like your own teeth." },
+    { "icon": "smile", "name": "Family & Preventive", "desc": "Gentle cleanings and checkups for every age, from first tooth onward." },
+    { "icon": "heart-pulse", "name": "Sedation Dentistry", "desc": "From light calming to full sedation — care designed around anxiety." }
+  ],
+
+  "about": {
+    "eyebrow": "Our Story",
+    "headline": "Calm care, built around <em>you</em>.",
+    "body": [
+      "Valley View Dental began with a simple belief: a dental visit should feel less like a procedure and more like a pause in your day. We designed every room — and every appointment — around comfort.",
+      "Our Tracy team has cared for families across the Central Valley since 2011. We take time to listen, explain options in plain language, and never rush a decision about your health."
+    ],
+    "videoCap": "A message from Dr. Cheema",
+    "videoLength": "2:14",
+    "videoSrc": "/videos/leadership-tracy.mp4",
+    "photo": "leadership.jpg",
+    "stat1": { "value": "14 yrs", "label": "Caring for Tracy" },
+    "stat2": { "value": "30k+", "label": "Smiles treated" }
+  },
+
+  "doctorsIntro": "Experienced, genuinely kind, and here for the long term.",
+  "doctors": [
+    { "slug": "dr-jasbir-cheema", "name": "Dr. Jasbir S. Cheema", "title": "Founder · General & Cosmetic", "credentials": "DDS", "photo": "doc-1.jpg",
+      "bio": "Leads the practice with a focus on minimally-invasive cosmetic dentistry, implants, and anxious-patient care.",
+      "long": ["Dr. Cheema founded the practice on a simple idea: dentistry should feel calm, honest, and built around the patient. Over more than a decade in Tracy, he has restored thousands of smiles with implants, veneers, and full-mouth reconstruction.", "He is especially known for putting nervous patients at ease, and for explaining every option in plain language before any treatment begins."] },
+    { "slug": "dr-youseph-anwar", "name": "Dr. Youseph Anwar", "title": "Implants & Oral Surgery", "credentials": "DDS", "photo": "doc-4.jpg",
+      "bio": "Focuses on implant placement, extractions, and All-on-4 full-arch surgery with a gentle, sedation-friendly approach.",
+      "long": ["Dr. Anwar handles the practice's surgical and implant care, from single implants to full-arch All-on-4 reconstruction, planned entirely in-house.", "His patients value how thoroughly he prepares them and how comfortable he keeps the experience, with sedation options at every step."] },
+    { "slug": "dr-yosh", "name": "Dr. Yosh", "title": "Family, Invisalign & Preventive", "credentials": "DDS", "photo": "doc-3.jpg",
+      "bio": "Makes every visit easy for kids and parents alike, and leads our Invisalign clear-aligner cases.",
+      "long": ["Dr. Yosh leads family and preventive care and the practice's Invisalign clear-aligner cases, with a famously gentle touch that makes early visits easy for children.", "Parents across the Central Valley trust Dr. Yosh to make the dentist a place their kids actually look forward to."] },
+    { "slug": "dr-archnaa-rajasekaran", "name": "Dr. Archnaa Rajasekaran", "title": "Restorative & Cosmetic", "credentials": "DMD", "photo": "doc-2.jpg",
+      "bio": "Restores damaged and missing teeth with same-day crowns, bridges, and natural-looking cosmetic work.",
+      "long": ["Dr. Rajasekaran focuses on restorative and cosmetic dentistry — same-day crowns, bridges, bonding, and veneers that look and feel like your own teeth.", "She is meticulous about the small details that make a restoration disappear into a natural, healthy smile."] }
+  ],
+
+  "guide": {
+    "eyebrow": "Free Guide",
+    "headline": "The honest guide to <em>implant</em> costs.",
+    "body": "A clear, no-jargon breakdown of implant options, timelines, and real pricing in Tracy — including financing. No obligation. We'll email it straight to you.",
+    "bullets": [
+      "What implants actually cost in 2026",
+      "Implant vs. bridge vs. denture, compared",
+      "Insurance & financing options explained"
+    ],
+    "cta": "Email Me the Guide",
+    "figureCap": "Implant pricing guide"
+  },
+
+  "testimonialsIntro": "Real patients, in their own words.",
+  "testimonials": [
+    { "name": "Dana M.", "detail": "Implant patient", "quote": "I hadn't smiled in photos for years. That's changed.", "length": "1:48", "videoSrc": "/videos/story-dana.mp4", "photo": "story-1.jpg" },
+    { "name": "Priya S.", "detail": "Invisalign patient", "quote": "Straight teeth without anyone even noticing the aligners.", "length": "2:05", "videoSrc": "/videos/story-okafor.mp4", "photo": "story-2.jpg" },
+    { "name": "Raymond T.", "detail": "Anxious patient", "quote": "First time in a chair without my heart racing.", "length": "1:32", "videoSrc": "/videos/story-raymond.mp4", "photo": "story-3.jpg" }
+  ],
+
+  "reviews": [
+    { "name": "Sofia R.", "source": "Google", "stars": 5, "text": "Genuinely the calmest dental visit I've ever had. They walked me through the cost before touching anything, and the office feels like a spa.", "date": "2 weeks ago" },
+    { "name": "James K.", "source": "Google", "stars": 5, "text": "Got a same-day crown and barely felt a thing. Dr. Rajasekaran explained every step. Can't recommend Valley View enough.", "date": "1 month ago" },
+    { "name": "Aisha B.", "source": "Yelp", "stars": 5, "text": "My kids used to dread the dentist. Dr. Yosh is so gentle that now they look forward to it. Saturday hours are a lifesaver.", "date": "1 month ago" },
+    { "name": "Tom & Linda P.", "source": "Google", "stars": 5, "text": "Honest pricing, no upselling, and the financing made my implants doable. Wish we'd come here years ago.", "date": "2 months ago" }
+  ],
+
+  "locations": [
+    "Tracy", "Modesto", "Stockton", "Manteca", "Livermore", "Pleasanton",
+    "Lodi", "Turlock", "Elk Grove", "Folsom"
+  ]
+}

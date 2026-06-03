@@ -1,0 +1,22 @@
+{
+  "name": "cheema-dental-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-location dental group marketing site. One Astro layout renders every office from a JSON data file.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "pages:dev": "wrangler pages dev ./dist --compatibility-date=2024-09-23",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.16.18",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}

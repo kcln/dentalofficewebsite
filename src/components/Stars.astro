@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+/** Row of blue review stars. */
+interface Props { count?: number; size?: number; }
+const { count = 5, size = 18 } = Astro.props;
+---
+<span class="stars" style={`--n:${count}`}>
+  {Array.from({ length: count }).map(() => (
+    <Icon name="star" size={size} style="color:var(--star)" />
+  ))}
+</span>

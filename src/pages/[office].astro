@@ -1,0 +1,17 @@
+---
+import OfficeLayout from '../layouts/OfficeLayout.astro';
+
+// One static page per JSON file in src/offices/.
+// To launch a new location: drop in `src/offices/<slug>.json` — that's the only edit.
+export async function getStaticPaths() {
+  const modules = import.meta.glob('../offices/*.json', { eager: true });
+  return Object.entries(modules).map(([path, mod]: [string, any]) => {
+    const office = mod.default ?? mod;
+    const slug = office.slug || path.split('/').pop()!.replace('.json', '');
+    return { params: { office: slug }, props: { office } };
+  });
+}
+
+const { office } = Astro.props;
+---
+<OfficeLayout office={office} />

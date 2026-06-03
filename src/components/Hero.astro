@@ -1,0 +1,39 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import Figure from './Figure.astro';
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const badge = o.badge || { value: o.about?.stat1?.value, label: `caring for ${o.city} families` };
+---
+<section id="top" class="section" style="padding-top:72px;padding-bottom:96px">
+  <div class="container-wide">
+    <div class="lw-hero-grid" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center">
+      {/* Copy */}
+      <div>
+        <Eyebrow><Icon name="map-pin" size={13} style="margin-right:-6px" /> {o.hero.eyebrow}</Eyebrow>
+        <h1 class="h-display" style="margin:20px 0 0" set:html={o.hero.headline} />
+        <p class="lead" style="margin:24px 0 0;max-width:480px;font-size:19px">{o.hero.sub}</p>
+        <div class="wrap" style="gap:14px;margin-top:34px;align-items:center">
+          <a href={o.bookUrl} class="btn btn-primary btn-lg"><Icon name="calendar-heart" size={18} /> {o.hero.primaryCta}</a>
+          <a href={o.phoneHref} class="btn btn-ghost">or call {o.phone} <span class="arrow">→</span></a>
+        </div>
+        {/* Trust strip */}
+        <div class="wrap" style="gap:10px;margin-top:38px">
+          {o.hero.trust.map((t: any) => (
+            <span class="chip"><Icon name={t.icon} size={14} style={t.icon === 'star' ? 'color:var(--star)' : ''} /> {t.text}</span>
+          ))}
+        </div>
+      </div>
+      {/* Figure */}
+      <div style="position:relative">
+        <Figure caption={o.hero.figureCap} icon="image" photo={o.hero.photo} alt={`${o.name} treatment suite`} style="height:520px;border-radius:var(--radius-2xl)" />
+        {/* Floating credential card (office.badge) */}
+        <div class="card card-pad" style="position:absolute;left:-28px;bottom:36px;padding:20px 24px;max-width:230px;box-shadow:var(--shadow-lg)">
+          <div style="font-family:var(--font-display);font-size:38px;font-weight:600;color:var(--navy);line-height:1">{badge.value}</div>
+          <div class="small" style="margin-top:4px">{badge.label}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,91 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const g = o.guide;
+---
+<section id="guide" class="section">
+  <div class="container-wide">
+    <div class="surface-deep" style="border-radius:var(--radius-2xl);padding:clamp(40px, 5vw, 72px);box-shadow:var(--shadow-lg)">
+      <div class="lw-guide-grid" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center">
+        {/* Copy */}
+        <div>
+          <Eyebrow>{g.eyebrow}</Eyebrow>
+          <h2 class="h2" style="margin:16px 0 0" set:html={g.headline} />
+          <p class="lead" style="margin:16px 0 0;max-width:460px">{g.body}</p>
+          <ul style="list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:13px">
+            {g.bullets.map((b: string) => (
+              <li class="row" style="gap:12px;align-items:flex-start">
+                <span style="width:24px;height:24px;border-radius:999px;background:rgba(46,91,240,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+                  <Icon name="check" size={14} color="var(--blue-light)" />
+                </span>
+                <span style="font-family:var(--font-text);font-size:16px;color:var(--on-dark-2)">{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* Form / success */}
+        <div class="lw-guide card card-pad" style="background:rgba(255,255,255,0.05);border:1px solid var(--border-dark);border-radius:var(--radius-xl);padding:32px;box-shadow:none">
+          <form class="lw-guide-form" action="/api/lead" method="POST">
+            <input type="hidden" name="office" value={o.slug} />
+            <div class="row" style="gap:13px;margin-bottom:22px;align-items:center">
+              <span style="width:48px;height:58px;border-radius:6px;background:linear-gradient(160deg, var(--blue), var(--blue-deep));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <Icon name="file-text" size={22} color="var(--snow)" />
+              </span>
+              <div style="min-width:0">
+                <div style="font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.2;color:var(--on-dark-1)">Implant Pricing Guide</div>
+                <div class="small" style="color:var(--on-dark-3);margin-top:3px">12-page PDF · free</div>
+              </div>
+            </div>
+            <div class="stack-4">
+              <div class="field">
+                <label class="field-label" for="lead-name">Full name</label>
+                <input id="lead-name" name="name" class="input" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="lead-email">Email</label>
+                <input id="lead-email" name="email" class="input" type="email" required placeholder="you@email.com" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-blue btn-block btn-lg" style="margin-top:22px">
+              <Icon name="download" size={18} /> {g.cta}
+            </button>
+            <p class="small" style="color:var(--on-dark-3);margin-top:14px;text-align:center">No obligation. We never share your details.</p>
+          </form>
+
+          <div class="lw-guide-success" style="text-align:center;padding:24px 8px">
+            <span style="width:64px;height:64px;border-radius:999px;background:rgba(46,91,240,0.18);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px">
+              <Icon name="mail-check" size={30} color="var(--blue-light)" />
+            </span>
+            <h3 class="h3" style="color:var(--on-dark-1);margin:0 0 8px">Check your inbox</h3>
+            <p class="p" style="color:var(--on-dark-2);margin:0">Your guide is on its way<span class="lw-guide-email"></span>. Questions? Call {o.phone}.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Progressive enhancement: POST the lead to the stubbed /api/lead endpoint,
+  // then reveal the success state (same UI the React prototype showed). If the
+  // endpoint isn't running (e.g. plain `astro dev` without the Pages Function),
+  // we still surface the success state so the form never dead-ends.
+  document.querySelectorAll<HTMLFormElement>('.lw-guide-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wrap = form.closest('.lw-guide');
+      const data = new FormData(form);
+      const email = String(data.get('email') || '');
+      try {
+        await fetch(form.action, { method: 'POST', body: data });
+      } catch {
+        /* stubbed / offline — still show success */
+      }
+      const emailSpan = wrap?.querySelector('.lw-guide-email');
+      if (emailSpan && email) emailSpan.textContent = ` to ${email}`;
+      wrap?.classList.add('is-sent');
+    });
+  });
+</script>

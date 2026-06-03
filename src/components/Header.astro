@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { base } from '../lib/offices.ts';
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const b = base(o);
+
+const nav = [
+  ['Services', `${b}/services`],
+  ['Implants', `${b}/services/all-on-4`],
+  ['Smile Gallery', `${b}/smile-gallery`],
+  ['New Patients', `${b}/new-patients`],
+  ['Financing', `${b}/financing`],
+];
+---
+<header class="lw-header">
+  <div class="container-wide" style="height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <Logo office={o} />
+    <nav class="lw-nav" style="display:flex;align-items:center;gap:26px">
+      {nav.map(([label, href]) => (
+        <a href={href} class="lw-nav-link">{label}</a>
+      ))}
+    </nav>
+    <div class="row" style="gap:18px">
+      <a href={o.phoneHref} class="lw-phone row" style="gap:8px;text-decoration:none;color:var(--ink-1);font-family:var(--font-text);font-weight:600;font-size:15px">
+        <Icon name="phone" size={16} color="var(--blue-deep)" />
+        {o.phone}
+      </a>
+      <a href={o.bookUrl} class="btn btn-primary">
+        <Icon name="calendar-heart" size={17} /> {o.hero.primaryCta}
+      </a>
+    </div>
+  </div>
+</header>

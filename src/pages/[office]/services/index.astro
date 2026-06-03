@@ -1,0 +1,46 @@
+---
+import InnerLayout from '../../../layouts/InnerLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { allOffices, base } from '../../../lib/offices.ts';
+import { CATEGORIES, servicesByCategory } from '../../../data/services.ts';
+
+export function getStaticPaths() {
+  return allOffices().map((office) => ({ params: { office: office.slug }, props: { office } }));
+}
+const { office } = Astro.props;
+const b = base(office);
+---
+<InnerLayout
+  office={office}
+  eyebrow="Our Services"
+  title="Everything your smile needs, <em>under one roof</em>."
+  lede={`From routine cleanings to full-arch implants and facial aesthetics, our ${office.city} team handles it all — gently, and in-house.`}
+  crumbs={[{ label: 'Services' }]}
+>
+  <section class="section">
+    <div class="container-wide">
+      {CATEGORIES.map((cat) => (
+        <div class="lw-svc-cat" id={cat.key}>
+          <div style="max-width:640px">
+            <h2 class="h3" style="margin:0">{cat.title}</h2>
+            <p class="p" style="margin:6px 0 0">{cat.blurb}</p>
+          </div>
+          <div class="lw-svc-grid">
+            {servicesByCategory(cat.key).map((s) => (
+              <a href={`${b}/services/${s.slug}`} class="card card-hover card-pad" style="text-decoration:none;display:block">
+                <div class="row-between" style="align-items:flex-start">
+                  <span style="width:46px;height:46px;border-radius:12px;background:var(--snow-3);display:flex;align-items:center;justify-content:center">
+                    <Icon name={s.icon} size={22} color="var(--navy)" />
+                  </span>
+                  <Icon name="arrow-up-right" size={18} color="var(--ink-4)" />
+                </div>
+                <h3 class="h4" style="margin:18px 0 6px">{s.name}</h3>
+                <p class="p" style="margin:0;font-size:15px">{s.blurb}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</InnerLayout>

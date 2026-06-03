@@ -1,0 +1,73 @@
+---
+import InnerLayout from '../../layouts/InnerLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Figure from '../../components/Figure.astro';
+import { allOffices } from '../../lib/offices.ts';
+import { PAGES } from '../../data/pages.ts';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const office of allOffices()) {
+    for (const p of PAGES) {
+      paths.push({ params: { office: office.slug, page: p.slug }, props: { office, page: p } });
+    }
+  }
+  return paths;
+}
+const { office, page } = Astro.props;
+const lede = page.lede.replace(/\{city\}/g, office.city);
+const gallery = ['gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpg', 'gallery-6.jpg'];
+---
+<InnerLayout
+  office={office}
+  eyebrow={page.eyebrow}
+  title={page.title}
+  lede={lede}
+  crumbs={[{ label: page.nav }]}
+>
+  <section class="section">
+    <div class="container-wide">
+      <div style="max-width:760px">
+        {page.sections.map((sec) => (
+          <div style="margin-bottom:40px">
+            <h2 class="h2" style="font-size:32px;margin:0 0 14px">{sec.heading}</h2>
+            {sec.body.map((para) => <p class="lead" style="margin:0 0 14px">{para}</p>)}
+            {sec.bullets && (
+              <ul style="list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:12px">
+                {sec.bullets.map((bl) => (
+                  <li class="row" style="gap:12px;align-items:flex-start">
+                    <span style="width:24px;height:24px;border-radius:999px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+                      <Icon name="check" size={14} color="var(--blue-deep)" />
+                    </span>
+                    <span class="p" style="margin:0">{bl}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Smile-gallery photo grid */}
+      {page.slug === 'smile-gallery' && (
+        <div class="lw-gallery" style="margin-top:8px">
+          {gallery.map((g, i) => (
+            <Figure photo={g} variant="sand" icon="smile" caption={`Patient smile ${i + 1}`} alt={`Patient smile ${i + 1}`} />
+          ))}
+        </div>
+      )}
+
+      {/* CTA */}
+      <div class="card card-pad surface-deep" style="margin-top:48px;border-radius:var(--radius-2xl);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+        <div>
+          <h2 class="h3" style="color:var(--on-dark-1);margin:0">Ready when you are.</h2>
+          <p class="p" style="color:var(--on-dark-2);margin:6px 0 0">Book online in under a minute, or call {office.phone}.</p>
+        </div>
+        <div class="wrap" style="gap:12px">
+          <a href={office.bookUrl} class="btn btn-blue btn-lg"><Icon name="calendar-heart" size={18} /> {page.cta}</a>
+          <a href={office.phoneHref} class="btn btn-outline-light btn-lg"><Icon name="phone" size={17} /> {office.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</InnerLayout>

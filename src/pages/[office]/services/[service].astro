@@ -1,0 +1,88 @@
+---
+import InnerLayout from '../../../layouts/InnerLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { allOffices, base } from '../../../lib/offices.ts';
+import { SERVICES, CATEGORIES, serviceBySlug, servicesByCategory } from '../../../data/services.ts';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const office of allOffices()) {
+    for (const s of SERVICES) {
+      paths.push({ params: { office: office.slug, service: s.slug }, props: { office, service: s } });
+    }
+  }
+  return paths;
+}
+const { office, service } = Astro.props;
+const b = base(office);
+const cat = CATEGORIES.find((c) => c.key === service.category);
+const related = servicesByCategory(service.category).filter((s) => s.slug !== service.slug).slice(0, 4);
+---
+<InnerLayout
+  office={office}
+  eyebrow={cat?.title || 'Service'}
+  title={service.name}
+  lede={service.intro}
+  crumbs={[{ label: 'Services', href: `${b}/services` }, { label: service.name }]}
+>
+  <section class="section">
+    <div class="container-wide">
+      <div class="lw-svc-detail-grid">
+        {/* Body */}
+        <div>
+          <span style="width:56px;height:56px;border-radius:14px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center">
+            <Icon name={service.icon} size={26} color="var(--blue-deep)" />
+          </span>
+          <p class="lead" style="margin:24px 0 0">{service.blurb}</p>
+
+          <h2 class="h3" style="margin:32px 0 12px">Good to know</h2>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px">
+            {service.points.map((pt) => (
+              <li class="row" style="gap:12px;align-items:flex-start">
+                <span style="width:24px;height:24px;border-radius:999px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+                  <Icon name="check" size={14} color="var(--blue-deep)" />
+                </span>
+                <span class="p" style="margin:0">{pt}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="card card-pad surface-cloud" style="margin-top:32px;background:var(--snow-2)">
+            <h3 class="h4" style="margin:0">Is {service.name} right for you?</h3>
+            <p class="p" style="margin:8px 0 18px">The honest answer depends on your goals and your mouth. Book a no-pressure consult in {office.city} and we’ll tell you exactly what we’d recommend — and what it costs.</p>
+            <a href={office.bookUrl} class="btn btn-primary"><Icon name="calendar-heart" size={17} /> {office.hero.primaryCta}</a>
+          </div>
+        </div>
+
+        {/* Sidebar */}
+        <aside class="stack-5">
+          <div class="card card-pad">
+            <div class="field-label" style="color:var(--ink-3)">Talk to us</div>
+            <a href={office.bookUrl} class="btn btn-primary btn-block" style="margin-top:14px"><Icon name="calendar-heart" size={17} /> Book a Visit</a>
+            <a href={office.phoneHref} class="btn btn-outline btn-block" style="margin-top:10px"><Icon name="phone" size={16} /> {office.phone}</a>
+            <div class="hairline" style="margin:18px 0"></div>
+            <div class="row" style="gap:10px;align-items:flex-start">
+              <Icon name="map-pin" size={16} color="var(--blue-deep)" style="margin-top:3px" />
+              <div class="small">{office.address.line1}<br />{office.address.cityStateZip}</div>
+            </div>
+          </div>
+
+          {related.length > 0 && (
+            <div class="card card-pad">
+              <div class="field-label" style="color:var(--ink-3)">More {cat?.title}</div>
+              <ul style="list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:2px">
+                {related.map((r) => (
+                  <li>
+                    <a href={`${b}/services/${r.slug}`} class="row-between" style="text-decoration:none;padding:9px 0;color:var(--ink-1);font-family:var(--font-text);font-size:15px;font-weight:600">
+                      {r.name} <Icon name="arrow-right" size={15} color="var(--ink-4)" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+</InnerLayout>

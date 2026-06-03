@@ -1,0 +1,25 @@
+---
+/**
+ * Wordmark: blue "+"-marked tile + group name + office tagline line.
+ * The tile letter is the group's initial; the small line under the wordmark
+ * is the office name in mono caps. Theme-aware (light surface vs. dark footer).
+ */
+interface Props { office: any; dark?: boolean; scale?: number; }
+const { office, dark = false, scale = 1 } = Astro.props;
+const ink = dark ? 'var(--on-dark-1)' : 'var(--ink-1)';
+const sub = dark ? 'var(--blue-light)' : 'var(--blue-deep)';
+const tile = 42 * scale;
+const initial = (office.group || office.name || 'C').trim().charAt(0).toUpperCase();
+const subLine = (office.name || office.groupFull || '').toUpperCase();
+const home = `/${office.slug}/`;
+---
+<a href={home} aria-label={`${office.name} — home`} style={`display:inline-flex;align-items:center;gap:${13 * scale}px;text-decoration:none`}>
+  <span style={`width:${tile}px;height:${tile}px;border-radius:${11 * scale}px;background:var(--blue);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;box-shadow:var(--shadow-blue)`}>
+    <span style={`font-family:var(--font-display);font-weight:700;font-size:${24 * scale}px;color:#fff;line-height:1;letter-spacing:-0.04em`}>{initial}</span>
+    <span style={`position:absolute;top:${5 * scale}px;right:${6 * scale}px;font-family:var(--font-mono);font-weight:700;font-size:${9 * scale}px;color:rgba(255,255,255,0.7);line-height:1`}>+</span>
+  </span>
+  <span style="display:flex;flex-direction:column;line-height:1">
+    <span style={`font-family:var(--font-display);font-weight:700;font-size:${23 * scale}px;letter-spacing:-0.03em;color:${ink}`}>{office.group}</span>
+    <span style={`font-family:var(--font-mono);font-weight:700;font-size:${8.5 * scale}px;letter-spacing:0.22em;color:${sub};margin-top:${4 * scale}px`}>{subLine}</span>
+  </span>
+</a>

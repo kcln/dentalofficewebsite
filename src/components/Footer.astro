@@ -1,0 +1,90 @@
+---
+import Logo from './Logo.astro';
+import { base } from '../lib/offices.ts';
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const b = base(o);
+
+const cols = [
+  {
+    head: 'Services',
+    links: [
+      ['Invisalign®', `${b}/services/invisalign`],
+      ['Dental Implants', `${b}/services/dental-implants`],
+      ['All-on-4®', `${b}/services/all-on-4`],
+      ['Cosmetic & Veneers', `${b}/services/dental-veneers`],
+      ['Wisdom Teeth', `${b}/services/wisdom-teeth`],
+      ['All services →', `${b}/services`],
+    ],
+  },
+  {
+    head: 'Patients',
+    links: [
+      ['New Patients', `${b}/new-patients`],
+      ['Financing & Insurance', `${b}/financing`],
+      ['Smile Gallery', `${b}/smile-gallery`],
+      ['Advanced Technology', `${b}/technology`],
+      ['Tour Our Office', `${b}/tour`],
+    ],
+  },
+  {
+    head: 'Practice',
+    links: [
+      ['Our Doctors', `${b}/#doctors`],
+      ['Reviews', `${b}/#reviews`],
+      ['Careers', `${b}/careers`],
+      ['Contact & Hours', `${b}/#book`],
+    ],
+  },
+];
+---
+<footer style="background:var(--navy-900);color:var(--on-dark-2)">
+  <div class="container-wide" style="padding-top:72px;padding-bottom:36px">
+    <div class="lw-footer-top" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--border-dark)">
+      <div>
+        <Logo office={o} dark />
+        <p class="p" style="color:var(--on-dark-3);margin:20px 0 0;max-width:300px">{o.tagline} Comfortable, honest dental care for families across the Central Valley.</p>
+        <div class="wrap" style="gap:10px;margin-top:22px">
+          <a href={o.bookUrl} class="btn btn-blue">Book a Visit</a>
+          <a href={o.phoneHref} class="btn btn-outline-light">{o.phone}</a>
+        </div>
+      </div>
+      {cols.map((col) => (
+        <div>
+          <div class="lw-foot-h">{col.head}</div>
+          <ul class="lw-foot-list">
+            {col.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="lw-footer-top" style="display:grid;grid-template-columns:1.5fr 3fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--border-dark)">
+      <div>
+        <div class="lw-foot-h">Visit us</div>
+        <div class="small" style="color:var(--on-dark-2);line-height:1.6">
+          {o.address.line1}<br />{o.address.cityStateZip}<br />
+          <a href={o.phoneHref} style="color:var(--blue-light);text-decoration:none">{o.phone}</a> ·
+          <a href={`mailto:${o.email}`} style="color:var(--blue-light);text-decoration:none"> {o.email}</a>
+        </div>
+      </div>
+      <div>
+        <div class="lw-foot-h">Cheema Dental locations</div>
+        <ul class="lw-foot-list lw-foot-locations" style="grid-template-columns:repeat(4,1fr)">
+          {o.locations.map((c: string) => (
+            <li><a href="#top">{c}{c === o.city ? ' ★' : ''}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="lw-footer-legal row-between" style="padding-top:28px;flex-wrap:wrap;gap:16px">
+      <span class="small" style="color:var(--on-dark-3)">© 2026 {o.groupFull}. All rights reserved.</span>
+      <div class="row" style="gap:24px">
+        <a href={`${b}/privacy`} class="small lw-legal-link" style="color:var(--on-dark-3);text-decoration:none">Privacy Policy</a>
+        <a href={`${b}/terms`} class="small lw-legal-link" style="color:var(--on-dark-3);text-decoration:none">Terms &amp; Conditions</a>
+        <a href={`${b}/new-patients`} class="small lw-legal-link" style="color:var(--on-dark-3);text-decoration:none">Notice of Privacy Practices</a>
+      </div>
+    </div>
+  </div>
+</footer>

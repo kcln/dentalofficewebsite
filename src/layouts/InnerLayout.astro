@@ -1,0 +1,76 @@
+---
+import '../styles/brand.css';
+import '../styles/site.css';
+import { base } from '../lib/offices.ts';
+import PromoBar from '../components/PromoBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+
+interface Props {
+  office: any;
+  eyebrow?: string;
+  title: string;       // may contain <em>
+  lede?: string;
+  crumbs?: { label: string; href?: string }[];
+  pageTitle?: string;  // <title> override
+  description?: string;
+}
+const { office, eyebrow, title, lede, crumbs = [], pageTitle, description } = Astro.props;
+const b = base(office);
+const docTitle = pageTitle || `${title.replace(/<[^>]+>/g, '')} — ${office.name}`;
+const desc = description || office.tagline;
+const theme = 'theme-clinical';
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{docTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2E5BF0" />
+  </head>
+  <body>
+    <div class={`lw-page ${theme}`}>
+      <PromoBar office={office} />
+      <Header office={office} />
+      <main>
+        {/* Page hero band */}
+        <section class="section-sm surface-mist" style="border-bottom:1px solid var(--border-1);padding-block:64px">
+          <div class="container-wide">
+            <nav class="lw-crumbs small" aria-label="Breadcrumb" style="margin-bottom:18px">
+              <a href={`${b}/`}>{office.name}</a>
+              {crumbs.map((c) => (
+                <>
+                  <span style="color:var(--ink-4);margin:0 8px">/</span>
+                  {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+                </>
+              ))}
+            </nav>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            <h1 class="h1" style="margin:16px 0 0;max-width:760px" set:html={title} />
+            {lede && <p class="lead" style="margin:16px 0 0;max-width:620px">{lede}</p>}
+          </div>
+        </section>
+
+        <slot />
+      </main>
+      <Footer office={office} />
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest" is:inline></script>
+    <script is:inline>
+      (function () {
+        if (window.lucide) window.lucide.createIcons();
+        var header = document.querySelector('.lw-header');
+        if (header) {
+          var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 12); };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        }
+      })();
+    </script>
+  </body>
+</html>

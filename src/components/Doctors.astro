@@ -1,0 +1,32 @@
+---
+import SectionHead from './SectionHead.astro';
+import Figure from './Figure.astro';
+import Icon from './Icon.astro';
+import { base } from '../lib/offices.ts';
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const b = base(o);
+const cols = Math.min(o.doctors.length, 4);
+---
+<section id="doctors" class="section">
+  <div class="container-wide">
+    <SectionHead eyebrow="Meet the Team" title="The clinicians who'll<br>look after your <em>smile</em>." lead={o.doctorsIntro} align="center" maxw={560} />
+    <div class="lw-doctors" style={`display:grid;grid-template-columns:repeat(${cols}, 1fr);gap:24px;margin-top:52px`}>
+      {o.doctors.map((d: any) => (
+        <a href={`${b}/doctors/${d.slug}`} class="card card-hover" style="overflow:hidden;text-decoration:none;display:block">
+          <Figure variant="sand" icon="user-round" photo={d.photo} alt={d.name} style="height:280px;border-radius:0" />
+          <div class="card-pad" style="padding:24px">
+            <h3 class="h3" style="margin:0;font-size:20px">{d.name}</h3>
+            <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+              <span style="font-family:var(--font-text);font-size:13.5px;font-weight:600;color:var(--blue-deep)">{d.title}</span>
+            </div>
+            <p class="p" style="margin:12px 0 0;font-size:15px">{d.bio}</p>
+            <span class="row" style="gap:6px;margin-top:14px;color:var(--blue-deep);font-family:var(--font-text);font-size:14px;font-weight:600">
+              Read profile <Icon name="arrow-right" size={15} />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

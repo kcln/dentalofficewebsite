@@ -1,0 +1,15 @@
+---
+/** Slim announcement bar driven by office.promo. Renders nothing if absent. */
+interface Props { office: any; }
+const { office: o } = Astro.props;
+const p = o.promo;
+---
+{p && (
+  <div class="lw-promo">
+    <div class="container-wide">
+      {p.tag && <span class="lw-promo-tag">{p.tag}</span>}
+      <span><strong>{p.text}</strong></span>
+      {p.cta && <a href={o.bookUrl}>{p.cta} →</a>}
+    </div>
+  </div>
+)}

@@ -1,0 +1,25 @@
+---
+import SectionHead from './SectionHead.astro';
+import VideoFigure from './VideoFigure.astro';
+interface Props { office: any; }
+const { office: o } = Astro.props;
+---
+<section class="section-sm surface-mist" style="border-top:1px solid var(--border-1);border-bottom:1px solid var(--border-1)">
+  <div class="container-wide">
+    <SectionHead eyebrow="Patient Stories" title="Hear it from <em>them</em>, not us." lead={o.testimonialsIntro} />
+    <div class="lw-vids" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px;margin-top:44px">
+      {o.testimonials.map((t: any, i: number) => (
+        <div>
+          <VideoFigure length={t.length} variant={i === 1 ? 'brass' : ''} height={300} src={t.videoSrc} photo={t.photo} alt={`${t.name} — ${t.detail}`} style="border-radius:var(--radius-xl)" />
+          <div style="margin-top:18px">
+            <p class="lead-quote" style="font-size:21px;margin:0;min-height:2.7em">&ldquo;{t.quote}&rdquo;</p>
+            <div style="margin-top:14px">
+              <div style="font-family:var(--font-text);font-weight:700;font-size:15px;color:var(--ink-1)">{t.name}</div>
+              <div class="small" style="margin-top:2px">{t.detail}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

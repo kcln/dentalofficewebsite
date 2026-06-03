@@ -1,0 +1,25 @@
+---
+/**
+ * Lucide icon. Renders an <i data-lucide> placeholder that the Lucide CDN
+ * script (loaded once in the layout) swaps for an inline SVG. Width/height
+ * are set as both attributes (Lucide copies them onto the SVG) and inline
+ * styles (so the box is reserved before JS runs — no layout shift).
+ */
+interface Props {
+  name: string;
+  size?: number;
+  color?: string;
+  class?: string;
+  style?: string;
+}
+const { name, size = 20, color, class: className = '', style = '' } = Astro.props;
+const colorCss = color ? `color:${color};` : '';
+const sizeCss = `width:${size}px;height:${size}px;`;
+---
+<i
+  data-lucide={name}
+  width={size}
+  height={size}
+  class={className}
+  style={`display:inline-flex;line-height:0;vertical-align:middle;${sizeCss}${colorCss}${style}`}
+></i>

@@ -1,0 +1,6 @@
+# Cloudflare Pages deploy config.
+# `pages_build_output_dir` points Pages at Astro's static build output.
+# Pages Functions in ./functions are picked up automatically (see functions/api/lead.js).
+name = "cheema-dental-site"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./dist"
