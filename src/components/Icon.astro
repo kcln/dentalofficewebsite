@@ -1,10 +1,13 @@
 ---
 /**
- * Lucide icon. Renders an <i data-lucide> placeholder that the Lucide CDN
- * script (loaded once in the layout) swaps for an inline SVG. Width/height
- * are set as both attributes (Lucide copies them onto the SVG) and inline
- * styles (so the box is reserved before JS runs — no layout shift).
+ * Lucide icon, inlined at build time from src/lib/icons.ts (no runtime CDN
+ * script needed). Lookup is by lucide icon name; if the name is missing from
+ * ICONS, nothing is rendered. Width/height come from `size`, color is applied
+ * via inline `color` (stroke uses currentColor, so `.stars svg { fill:
+ * currentColor; stroke: none; }`-style overrides keep working).
  */
+import { ICONS } from '../lib/icons';
+
 interface Props {
   name: string;
   size?: number;
@@ -14,12 +17,22 @@ interface Props {
 }
 const { name, size = 20, color, class: className = '', style = '' } = Astro.props;
 const colorCss = color ? `color:${color};` : '';
-const sizeCss = `width:${size}px;height:${size}px;`;
+const inner = ICONS[name];
 ---
-<i
-  data-lucide={name}
-  width={size}
-  height={size}
-  class={className}
-  style={`display:inline-flex;line-height:0;vertical-align:middle;${sizeCss}${colorCss}${style}`}
-></i>
+{inner && (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class={className}
+    style={`vertical-align:middle;${colorCss}${style}`}
+    set:html={inner}
+  />
+)}

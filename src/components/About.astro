@@ -1,7 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
-import VideoFigure from './VideoFigure.astro';
-import Icon from './Icon.astro';
+import Figure from './Figure.astro';
 interface Props { office: any; }
 const { office: o } = Astro.props;
 const a = o.about;
@@ -9,20 +8,23 @@ const a = o.about;
 <section id="about" class="section surface-mist" style="border-top:1px solid var(--border-1)">
   <div class="container-wide">
     <div class="lw-about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
-      {/* Leadership video */}
-      <div>
-        <VideoFigure caption={a.videoCap} length={a.videoLength} height={460} src={a.videoSrc} photo={a.photo} alt={a.videoCap} style="border-radius:var(--radius-2xl)" />
-      </div>
+      {/* Practice photo */}
+      <Figure
+        caption={a.figureCap}
+        photo={a.photo}
+        alt={`The team at ${o.name}`}
+        style="height:460px;border-radius:var(--radius-2xl)"
+      />
       {/* Story */}
       <div>
         <SectionHead eyebrow={a.eyebrow} title={a.headline} />
         <div class="stack-4" style="margin-top:22px">
           {a.body.map((para: string) => <p class="lead" style="margin:0">{para}</p>)}
         </div>
-        <div class="row" style="gap:48px;margin-top:36px">
+        <div class="row" style="gap:32px 48px;margin-top:36px;flex-wrap:wrap">
           {[a.stat1, a.stat2].map((s: any) => (
             <div>
-              <div style="font-family:var(--font-display);font-size:48px;font-weight:700;letter-spacing:-0.03em;color:var(--navy);line-height:1;white-space:nowrap">{s.value}</div>
+              <div class="tnum" style="font-family:var(--font-display);font-size:clamp(32px, 5vw, 48px);font-weight:500;color:var(--accent-deep);line-height:1;white-space:nowrap">{s.value}</div>
               <div class="small" style="margin-top:6px">{s.label}</div>
             </div>
           ))}

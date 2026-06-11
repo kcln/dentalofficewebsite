@@ -1,0 +1,93 @@
+---
+import { getImage } from 'astro:assets';
+import ogSource from '../assets/office-hero.jpg';
+import { withBase, base } from '../lib/offices.ts';
+
+/**
+ * Shared <head> block: title/description, canonical, Open Graph + Twitter,
+ * favicons, font loading (preconnect + stylesheet — no @import chain), and
+ * schema.org Dentist JSON-LD built from the office JSON.
+ */
+interface Props {
+  office: any;
+  title: string;
+  description: string;
+  /** include aggregateRating in the JSON-LD (only where reviews render on-page) */
+  withRating?: boolean;
+  /** override the canonical path (e.g. root "/" canonicalizes to the office home) */
+  canonicalPath?: string;
+}
+const { office: o, title, description, withRating = false, canonicalPath } = Astro.props;
+
+const ogImage = await getImage({ src: ogSource, width: 1200, format: 'webp' });
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
+const officeUrl = new URL(`${base(o)}/`, Astro.site).href;
+
+const FONTS =
+  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Figtree:wght@400;500;600;700&display=swap';
+
+const schema: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  '@id': officeUrl,
+  name: o.name,
+  url: officeUrl,
+  telephone: o.phone,
+  email: o.email,
+  image: new URL(ogImage.src, Astro.site).href,
+  priceRange: '$$',
+  parentOrganization: { '@type': 'Organization', name: o.groupFull },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: o.address.line1,
+    addressLocality: o.city,
+    addressRegion: o.state,
+    postalCode: (o.address.cityStateZip.match(/\d{5}/) || [''])[0],
+    addressCountry: 'US',
+  },
+  hasMap: o.directionsHref,
+  openingHoursSpecification: (o.hoursSpec || []).map((h: any) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+};
+if (withRating && o.rating && o.reviewCount) {
+  schema.aggregateRating = {
+    '@type': 'AggregateRating',
+    ratingValue: o.rating,
+    reviewCount: o.reviewCount,
+    bestRating: '5',
+  };
+}
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={withBase('/favicon-48.png')} type="image/png" sizes="48x48" />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+<meta name="theme-color" content="#2F5D50" />
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={o.name} />
+<meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:alt" content={`${o.name} — ${o.city}, ${o.state}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(ogImage.src, Astro.site).href} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href={FONTS} />
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

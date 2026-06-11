@@ -1,7 +1,9 @@
 ---
 import OfficeLayout from '../layouts/OfficeLayout.astro';
-// The root path renders the flagship office (Tracy). Every other location is
-// served from its own /<slug>/ route by [office].astro.
+import { base } from '../lib/offices.ts';
+// The root path renders the flagship office (Tracy) with a canonical pointing
+// at /tracy/ so search engines don't see two competing copies. Every other
+// location is served from its own /<slug>/ route by [office].astro.
 import office from '../offices/tracy.json';
 ---
-<OfficeLayout office={office} />
+<OfficeLayout office={office} canonicalPath={`${base(office)}/`} />

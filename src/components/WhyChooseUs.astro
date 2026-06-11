@@ -3,11 +3,10 @@ import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
 interface Props { office: any; }
 const { office: o } = Astro.props;
-const brand = o.name.split(' ')[0];
 ---
 <section id="why" class="section-sm surface-mist" style="border-top:1px solid var(--border-1);border-bottom:1px solid var(--border-1)">
   <div class="container-wide">
-    <SectionHead eyebrow={`Why ${brand}`} title="Care designed to feel <em>easy</em>." lead="Four things you'll notice the moment you walk in." />
+    <SectionHead eyebrow={`Why ${o.name}`} title="Care designed to feel <em>easy</em>." lead="Four things you'll notice the moment you walk in." />
     <div class="lw-pillars" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;margin-top:48px">
       {o.pillars.map((p: any) => (
         <div class="card card-rule card-hover card-pad" style="--accent:var(--blue)">

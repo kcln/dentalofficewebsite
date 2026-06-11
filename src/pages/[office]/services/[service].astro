@@ -23,6 +23,7 @@ const related = servicesByCategory(service.category).filter((s) => s.slug !== se
   eyebrow={cat?.title || 'Service'}
   title={service.name}
   lede={service.intro}
+  description={`${service.name} in ${office.city}, ${office.state} at ${office.name}. ${service.blurb} Call ${office.phone}.`}
   crumbs={[{ label: 'Services', href: `${b}/services` }, { label: service.name }]}
 >
   <section class="section">

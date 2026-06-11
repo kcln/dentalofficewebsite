@@ -1,7 +1,8 @@
 ---
 import '../styles/brand.css';
 import '../styles/site.css';
-import { base, withBase } from '../lib/offices.ts';
+import { base } from '../lib/offices.ts';
+import Seo from '../components/Seo.astro';
 import PromoBar from '../components/PromoBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -18,25 +19,22 @@ interface Props {
 }
 const { office, eyebrow, title, lede, crumbs = [], pageTitle, description } = Astro.props;
 const b = base(office);
-const docTitle = pageTitle || `${title.replace(/<[^>]+>/g, '')} — ${office.name}`;
-const desc = description || office.tagline;
-const theme = 'theme-clinical';
+const plainTitle = title.replace(/<[^>]+>/g, '');
+const docTitle = pageTitle || `${plainTitle} in ${office.city}, ${office.state} | ${office.name}`;
+const desc = description || `${plainTitle} at ${office.name} in ${office.city}, ${office.state}. ${office.tagline} Call ${office.phone}.`;
+const theme = 'theme-sanctuary';
 ---
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{docTitle}</title>
-    <meta name="description" content={desc} />
-    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#2E5BF0" />
+    <Seo office={office} title={docTitle} description={desc} />
   </head>
   <body>
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class={`lw-page ${theme}`}>
       <PromoBar office={office} />
       <Header office={office} />
-      <main>
+      <main id="main">
         {/* Page hero band */}
         <section class="section-sm surface-mist" style="border-bottom:1px solid var(--border-1);padding-block:64px">
           <div class="container-wide">
@@ -60,10 +58,8 @@ const theme = 'theme-clinical';
       <Footer office={office} />
     </div>
 
-    <script src="https://unpkg.com/lucide@latest" is:inline></script>
     <script is:inline>
       (function () {
-        if (window.lucide) window.lucide.createIcons();
         var header = document.querySelector('.lw-header');
         if (header) {
           var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 12); };

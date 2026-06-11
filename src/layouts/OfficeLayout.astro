@@ -1,15 +1,7 @@
 ---
 import '../styles/brand.css';
 import '../styles/site.css';
-import { getImage } from 'astro:assets';
-import ogSource from '../assets/office-hero.jpg';
-import { withBase } from '../lib/offices.ts';
-
-// Build-time image optimization (Sharp): the shared social-preview image is
-// resized + re-encoded to WebP at build. Real office photos dropped into
-// src/assets and rendered with <Image>/<Picture> in the figures go through the
-// same pipeline. See README → "Image optimization".
-const ogImage = await getImage({ src: ogSource, width: 1200, format: 'webp' });
+import Seo from '../components/Seo.astro';
 
 import PromoBar from '../components/PromoBar.astro';
 import Header from '../components/Header.astro';
@@ -25,32 +17,24 @@ import Reviews from '../components/Reviews.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { office: any; }
-const { office } = Astro.props;
+interface Props { office: any; canonicalPath?: string; }
+const { office, canonicalPath } = Astro.props;
 
-const title = `${office.name} — ${office.city}, ${office.state}`;
+const title = `${office.name} | Dentist in ${office.city}, ${office.state}`;
 const description = office.hero?.sub || office.tagline;
-const theme = 'theme-clinical'; // Clinical / Cobalt / Midnight directions live in brand.css
+const theme = 'theme-sanctuary';
 ---
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
-    <meta name="theme-color" content="#2E5BF0" />
+    <Seo office={office} title={title} description={description} withRating canonicalPath={canonicalPath} />
   </head>
   <body>
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class={`lw-page ${theme}`}>
       <PromoBar office={office} />
       <Header office={office} />
-      <main>
+      <main id="main">
         <Hero office={office} />
         <WhyChooseUs office={office} />
         <Services office={office} />
@@ -65,11 +49,8 @@ const theme = 'theme-clinical'; // Clinical / Cobalt / Midnight directions live 
       <Footer office={office} />
     </div>
 
-    <!-- Lucide icons (CDN), then sticky-header scroll state -->
-    <script src="https://unpkg.com/lucide@latest" is:inline></script>
     <script is:inline>
       (function () {
-        if (window.lucide) window.lucide.createIcons();
         var header = document.querySelector('.lw-header');
         if (header) {
           var onScroll = function () {

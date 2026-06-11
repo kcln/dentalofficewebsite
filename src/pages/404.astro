@@ -1,0 +1,26 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import Icon from '../components/Icon.astro';
+import { base } from '../lib/offices.ts';
+import office from '../offices/tracy.json';
+const b = base(office);
+---
+<InnerLayout
+  office={office}
+  eyebrow="404"
+  title="That page seems to have <em>wandered off</em>."
+  lede="The link you followed doesn't exist (or doesn't exist anymore). No drilling required — here's the way back."
+  pageTitle={`Page not found | ${office.name}`}
+  description={`Page not found at ${office.name} in ${office.city}, ${office.state}.`}
+  crumbs={[{ label: 'Page not found' }]}
+>
+  <section class="section-sm">
+    <div class="container-wide">
+      <div class="wrap" style="gap:14px">
+        <a href={`${b}/`} class="btn btn-primary btn-lg"><Icon name="arrow-right" size={17} /> Back to the homepage</a>
+        <a href={`${b}/services`} class="btn btn-outline btn-lg">Browse services</a>
+        <a href={office.phoneHref} class="btn btn-ghost tnum">or call {office.phone} <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</InnerLayout>

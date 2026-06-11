@@ -16,13 +16,17 @@ export function getStaticPaths() {
 }
 const { office, page } = Astro.props;
 const lede = page.lede.replace(/\{city\}/g, office.city);
-const gallery = ['gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpg', 'gallery-6.jpg'];
+// Only genuinely smiling portraits qualify for a smile gallery
+// (gallery-1/4/5/6 dropped: architectural shot + closed-mouth portraits)
+const gallery = ['gallery-2.jpg', 'gallery-3.jpg', 'story-2.jpg', 'story-3.jpg'];
 ---
 <InnerLayout
   office={office}
   eyebrow={page.eyebrow}
   title={page.title}
   lede={lede}
+  pageTitle={`${page.nav} | ${office.name} — ${office.city}, ${office.state}`}
+  description={page.description}
   crumbs={[{ label: page.nav }]}
 >
   <section class="section">
@@ -52,7 +56,7 @@ const gallery = ['gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.j
       {page.slug === 'smile-gallery' && (
         <div class="lw-gallery" style="margin-top:8px">
           {gallery.map((g, i) => (
-            <Figure photo={g} variant="sand" icon="smile" caption={`Patient smile ${i + 1}`} alt={`Patient smile ${i + 1}`} />
+            <Figure photo={g} variant="sand" icon="smile" caption={`Smile ${i + 1}`} alt={`Example of a healthy, confident smile (${i + 1})`} sizes="(max-width: 640px) 100vw, 640px" />
           ))}
         </div>
       )}

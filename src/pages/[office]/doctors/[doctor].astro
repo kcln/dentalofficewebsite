@@ -24,6 +24,8 @@ const others = (office.doctors || []).filter((d: any) => d.slug !== doctor.slug)
   eyebrow="Meet the Team"
   title={doctor.name}
   lede={doctor.title}
+  pageTitle={`${doctor.name}, ${doctor.credentials} | ${office.name} — ${office.city}, ${office.state}`}
+  description={`${doctor.name}, ${doctor.credentials} — ${doctor.title} at ${office.name} in ${office.city}, ${office.state}. ${doctor.bio}`}
   crumbs={[{ label: 'Our Doctors', href: `${b}/#doctors` }, { label: doctor.name }]}
 >
   <section class="section">

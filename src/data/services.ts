@@ -97,9 +97,9 @@ export const SERVICES: Service[] = [
 
   // ── Orthodontics ──
   { slug: 'invisalign', name: 'Invisalign® Clear Aligners', category: 'ortho', icon: 'align-center-vertical',
-    blurb: 'Discreet, removable straightening from a certified Sapphire provider.',
+    blurb: 'Discreet, removable straightening from an experienced Invisalign team.',
     intro: "Invisalign straightens teeth with a series of clear, removable aligners — no metal, and you'll see your planned result before you start.",
-    points: ['Certified Sapphire provider', 'Removable for eating and brushing', 'See your outcome up front'] },
+    points: ['Hundreds of aligner cases planned in-house', 'Removable for eating and brushing', 'See your outcome up front'] },
   { slug: 'clearcorrect-aligners', name: 'ClearCorrect Aligners', category: 'ortho', icon: 'layers-2',
     blurb: 'Another clear-aligner option to fit your goals and budget.',
     intro: 'ClearCorrect offers a clear-aligner path to straighter teeth — a great alternative we plan and monitor entirely in-house.',

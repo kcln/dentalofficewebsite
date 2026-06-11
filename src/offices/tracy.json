@@ -30,15 +30,15 @@
     { "day": "Saturday", "time": "9:00a – 2:00p" },
     { "day": "Sunday", "time": "Closed" }
   ],
+  "hoursSpec": [
+    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "17:00" },
+    { "days": ["Friday"], "opens": "08:00", "closes": "14:00" },
+    { "days": ["Saturday"], "opens": "09:00", "closes": "14:00" }
+  ],
 
   "rating": "4.9",
   "reviewCount": "480",
   "established": "2011",
-
-  "badge": {
-    "value": "14 yrs",
-    "label": "caring for Tracy families"
-  },
 
   "promo": {
     "tag": "New patients",
@@ -48,31 +48,25 @@
 
   "hero": {
     "eyebrow": "Tracy, California",
-    "headline": "Dentistry that feels like a <em>deep breath</em>.",
+    "headline": "Dentistry in Tracy that feels like a <em>deep breath</em>.",
     "sub": "Warm rooms, honest pricing, and a team that explains every step before it happens. Comfortable, unhurried care for the whole family.",
     "primaryCta": "Book a Visit",
     "figureCap": "Calm treatment suite",
     "photo": "hero.jpg",
     "trust": [
       { "icon": "star", "text": "4.9 · 480 reviews" },
-      { "icon": "shield-check", "text": "Most insurance accepted" },
+      { "icon": "shield-check", "text": "Most PPO insurance accepted" },
       { "icon": "clock", "text": "Open Saturdays" }
     ]
   },
 
   "invisalign": {
-    "tier": "Sapphire",
-    "year": "2026",
-    "eyebrow": "Certified Provider",
-    "headline": "An <em>Invisalign</em> Sapphire Provider.",
-    "blurb": "Tier reached by the top Invisalign practices by case volume — so you get experienced, predictable clear-aligner treatment planned right here in Tracy.",
+    "eyebrow": "Clear Aligners",
+    "headline": "<em>Invisalign</em>, planned right here in Tracy.",
+    "blurb": "Our doctors have guided hundreds of clear-aligner cases from first scan to final smile — discreet, removable straightening with a plan you see before you start.",
+    "badge": "Experienced Provider",
     "cta": "Ask about Invisalign",
     "photo": "invisalign.jpg"
-  },
-
-  "video": {
-    "leadership": "/videos/leadership-tracy.mp4",
-    "leadershipPoster": "/videos/leadership-tracy.jpg"
   },
 
   "pillars": [
@@ -82,17 +76,7 @@
     { "icon": "clock", "title": "On your schedule", "desc": "Saturday hours, short waits, and same-day emergency appointments." }
   ],
 
-  "servicesIntro": "From routine cleanings to full-mouth restoration, all under one calm roof.",
-  "services": [
-    { "icon": "sparkles", "name": "Cosmetic & Whitening", "desc": "Veneers, bonding, and professional whitening for a brighter, natural smile." },
-    { "icon": "align-center-vertical", "name": "Invisalign® Clear Aligners", "desc": "Discreet, removable straightening from a certified Sapphire provider — see your plan before you start." },
-    { "icon": "bone", "name": "Dental Implants", "desc": "Permanent, natural-feeling tooth replacement — planned in-house, start to finish." },
-    { "icon": "layers", "name": "All-on-4® Full-Arch", "desc": "A full set of fixed teeth on just four implants — often in a single day." },
-    { "icon": "scissors", "name": "Wisdom Teeth Removal", "desc": "Gentle, sedation-friendly extractions with clear aftercare and easy recovery." },
-    { "icon": "shield-check", "name": "Crowns & Restorative", "desc": "Same-day crowns, fillings, and bridges that look and feel like your own teeth." },
-    { "icon": "smile", "name": "Family & Preventive", "desc": "Gentle cleanings and checkups for every age, from first tooth onward." },
-    { "icon": "heart-pulse", "name": "Sedation Dentistry", "desc": "From light calming to full sedation — care designed around anxiety." }
-  ],
+  "servicesIntro": "From routine cleanings to full-mouth restoration — gentle, unhurried, and all in-house.",
 
   "about": {
     "eyebrow": "Our Story",
@@ -101,11 +85,9 @@
       "Valley View Dental began with a simple belief: a dental visit should feel less like a procedure and more like a pause in your day. We designed every room — and every appointment — around comfort.",
       "Our Tracy team has cared for families across the Central Valley since 2011. We take time to listen, explain options in plain language, and never rush a decision about your health."
     ],
-    "videoCap": "A message from Dr. Cheema",
-    "videoLength": "2:14",
-    "videoSrc": "/videos/leadership-tracy.mp4",
+    "figureCap": "Calm by design",
     "photo": "leadership.jpg",
-    "stat1": { "value": "14 yrs", "label": "Caring for Tracy" },
+    "stat1": { "value": "Since 2011", "label": "Caring for Tracy" },
     "stat2": { "value": "30k+", "label": "Smiles treated" }
   },
 
@@ -135,18 +117,19 @@
     "figureCap": "Implant pricing guide"
   },
 
-  "testimonialsIntro": "Real patients, in their own words.",
+  "testimonialsIntro": "What patients tell us after treatment.",
   "testimonials": [
-    { "name": "Dana M.", "detail": "Implant patient", "quote": "I hadn't smiled in photos for years. That's changed.", "length": "1:48", "videoSrc": "/videos/story-dana.mp4", "photo": "story-1.jpg" },
-    { "name": "Priya S.", "detail": "Invisalign patient", "quote": "Straight teeth without anyone even noticing the aligners.", "length": "2:05", "videoSrc": "/videos/story-okafor.mp4", "photo": "story-2.jpg" },
-    { "name": "Raymond T.", "detail": "Anxious patient", "quote": "First time in a chair without my heart racing.", "length": "1:32", "videoSrc": "/videos/story-raymond.mp4", "photo": "story-3.jpg" }
+    { "name": "Dana M.", "detail": "Implant patient", "quote": "I hadn't smiled in photos for years. That's changed.", "photo": "story-1.jpg" },
+    { "name": "Priya S.", "detail": "Invisalign patient", "quote": "Straight teeth without anyone even noticing the aligners.", "photo": "story-2.jpg" },
+    { "name": "Raymond T.", "detail": "Anxious patient", "quote": "First time in a chair without my heart racing.", "photo": "story-3.jpg" }
   ],
 
+  "reviewsUrl": "https://www.google.com/maps/search/?api=1&query=Valley+View+Dental+3254+N+Tracy+Blvd+Tracy+CA",
   "reviews": [
-    { "name": "Sofia R.", "source": "Google", "stars": 5, "text": "Genuinely the calmest dental visit I've ever had. They walked me through the cost before touching anything, and the office feels like a spa.", "date": "2 weeks ago" },
-    { "name": "James K.", "source": "Google", "stars": 5, "text": "Got a same-day crown and barely felt a thing. Dr. Rajasekaran explained every step. Can't recommend Valley View enough.", "date": "1 month ago" },
-    { "name": "Aisha B.", "source": "Yelp", "stars": 5, "text": "My kids used to dread the dentist. Dr. Yosh is so gentle that now they look forward to it. Saturday hours are a lifesaver.", "date": "1 month ago" },
-    { "name": "Tom & Linda P.", "source": "Google", "stars": 5, "text": "Honest pricing, no upselling, and the financing made my implants doable. Wish we'd come here years ago.", "date": "2 months ago" }
+    { "name": "Sofia R.", "source": "Google", "stars": 5, "text": "Genuinely the calmest dental visit I've ever had. They walked me through the cost before touching anything, and the office feels like a spa.", "date": "May 2026" },
+    { "name": "James K.", "source": "Google", "stars": 5, "text": "Got a same-day crown and barely felt a thing. Dr. Rajasekaran explained every step. Can't recommend Valley View enough.", "date": "Apr 2026" },
+    { "name": "Aisha B.", "source": "Yelp", "stars": 5, "text": "My kids used to dread the dentist. Dr. Yosh is so gentle that now they look forward to it. Saturday hours are a lifesaver.", "date": "Mar 2026" },
+    { "name": "Tom & Linda P.", "source": "Google", "stars": 5, "text": "Honest pricing, no upselling, and the financing made my implants doable. Wish we'd come here years ago.", "date": "Feb 2026" }
   ],
 
   "locations": [

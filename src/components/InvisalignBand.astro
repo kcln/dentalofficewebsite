@@ -2,7 +2,7 @@
 import Eyebrow from './Eyebrow.astro';
 import Icon from './Icon.astro';
 import Figure from './Figure.astro';
-/** Invisalign provider-tier credential band. Renders nothing without office.invisalign. */
+/** Invisalign credential band. Renders nothing without office.invisalign. */
 interface Props { office: any; }
 const { office: o } = Astro.props;
 const v = o.invisalign;
@@ -12,7 +12,7 @@ const v = o.invisalign;
     <div class="container-wide">
       <div class="lw-invis-grid">
         {/* Visual */}
-        <Figure photo={v.photo} icon="scan-face" alt="Invisalign clear aligner treatment" style="height:360px;border-radius:var(--radius-2xl)" />
+        <Figure photo={v.photo} icon="scan-face" alt="Invisalign clear aligner treatment planning" style="height:360px;border-radius:var(--radius-2xl)" sizes="(max-width: 1000px) 100vw, 560px" />
         {/* Copy + provider badge */}
         <div>
           <Eyebrow>{v.eyebrow}</Eyebrow>
@@ -24,7 +24,7 @@ const v = o.invisalign;
             <span class="lw-invis-gem"><Icon name="gem" size={16} color="#fff" /></span>
             <span>
               <span class="lw-invis-wordmark">invisalign<sup>®</sup></span>
-              <span class="field-label" style="display:block;margin-top:5px;color:var(--ink-3)">{v.tier} Provider · {v.year}</span>
+              <span class="field-label" style="display:block;margin-top:5px;color:var(--ink-3)">{v.badge}</span>
             </span>
           </div>
 

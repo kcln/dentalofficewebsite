@@ -12,8 +12,18 @@ interface Props {
   class?: string;
   photo?: string;
   alt?: string;
+  /** responsive sizes hint — pass the real rendered width for column slots */
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
 }
-const { caption, icon = 'image', variant = '', style = '', class: className = '', photo, alt } = Astro.props;
+const {
+  caption, icon = 'image', variant = '', style = '', class: className = '',
+  photo, alt,
+  sizes = '(max-width: 1000px) 100vw, 50vw',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
 const img = resolvePhoto(photo);
 const v = variant ? `figure-${variant}` : '';
 ---
@@ -23,8 +33,11 @@ const v = variant ? `figure-${variant}` : '';
       src={img}
       alt={alt || caption || ''}
       class="figure-img"
+      width={800}
       widths={[480, 800, 1200]}
-      sizes="(max-width: 1000px) 100vw, 50vw"
+      sizes={sizes}
+      loading={loading}
+      fetchpriority={fetchpriority}
     />
   )}
   <div class="figure-inner">
