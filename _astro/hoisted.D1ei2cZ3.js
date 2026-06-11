@@ -1,0 +1,1 @@
+document.querySelectorAll(".lw-menu-btn").forEach(e=>{const t=document.getElementById("mobile-nav");t&&e.addEventListener("click",()=>{const n=t.classList.toggle("is-open");e.setAttribute("aria-expanded",String(n)),e.setAttribute("aria-label",n?"Close menu":"Open menu")})});
